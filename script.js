@@ -8,10 +8,11 @@ const apiURL = 'https://api.lyrics.ovh';
 
 // Search by song or artist
 async function searchSongs(term) {
-  const res = await fetch(`${apiURL}/suggest${term}`);
+  const res = await fetch(`${apiURL}/suggest/${term}`);
   const data = await res.json();
 
-  //console.log(data);
+  console.log(data);
+  showDataSafe(data);
 }
 
 // Event listeners
@@ -70,6 +71,12 @@ function showDataSafe(lyrics) {
   lyrics.data.forEach((song) => {
     const li = document.createElement('li');
 
+    //add album cover image
+    const img = document.createElement('img');
+    img.src = song.album.cover_small;
+    img.alt = `${song.title} album cover`;
+    li.appendChild(img);
+
     const span = document.createElement('span');
 
     const strong = document.createElement('strong');
@@ -84,6 +91,8 @@ function showDataSafe(lyrics) {
     button.textContent = 'Get Lyrics';
     button.dataset.artist = song.artist.name;
     button.dataset.songtitle = song.title;
+    //play songs
+    button.dataset.preview = song.preview;
 
     li.appendChild(button);
     ul.appendChild(li);
@@ -118,6 +127,12 @@ result.addEventListener('click', (e) => {
   if (clickedEl.tagName === 'BUTTON') {
     const artist = clickedEl.getAttribute('data-artist');
     const songTitle = clickedEl.getAttribute('data-songtitle');
+
+    const preview = clickedEl.getAttribute('data-preview');
+
+    const player = document.getElementById('music-player');
+        player.src = preview;
+        player.play();
 
     // getLyricsUnsafe(artist, songTitle);
     getLyricsSafe(artist, songTitle);
