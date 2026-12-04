@@ -81,9 +81,16 @@ form button{
 .btn{
     background-color: #8d56fd;
     border: 0;
-    border-radius: 10px;
+    border-radius: 8px;
     color: #fff;
-    padding: 4px 10px;
+    padding: 10px 18px;
+    font-size: 14px;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.btn:hover{
+    background-color: #6f3bd1;
 }
 
 ul.songs{
@@ -93,10 +100,15 @@ ul.songs{
 
 
 ul.songs li {
-    display: block;
+    display: flex;
     align-items: center;
     justify-content: space-between;
-    margin: 10px 0;
+    background-color: #f4f4f4;
+    padding: 18px 20px;
+    margin: 12px 0;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    gap: 10px;
 }
 
 .container{
@@ -121,4 +133,19 @@ ul.songs li {
 .centered button{
     transform: scale(1.3);
     margin:15px;
+}
+
+.ablum-cover{
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+#music-player{
+    display: block;
+    margin: 20px auto;
+    max-width: 500px;
+    width: 90%;
+    border-radius: 30px;
 }
