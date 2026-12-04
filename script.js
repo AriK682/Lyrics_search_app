@@ -1,26 +1,31 @@
-// Selectors
+// initialize elements from HTML
 const form = document.getElementById('form');
 const search = document.getElementById('search');
 const result = document.getElementById('result');
 const more = document.getElementById('more');
 
+// API URL
 const apiURL = 'https://api.lyrics.ovh';
 
-// Search by song or artist
+// Search by song or artist from API
 async function searchSongs(term) {
   const res = await fetch(`${apiURL}/suggest/${term}`);
   const data = await res.json();
 
+  //Display the results
   console.log(data);
   showDataSafe(data);
 }
 
 // Event listeners
+//listen for search submit
 form.addEventListener('submit', (e) => {
   e.preventDefault();
 
+  //get input
   const searchTerm = search.value.trim();
 
+  //check if input is empty
   if (!searchTerm) {
     alert('Please type in a search term');
   } else {
@@ -61,13 +66,16 @@ function showDataUnsafe(lyrics) {
   }
 }
 
+// Show song and artist in the DOM (Safe version)
 function showDataSafe(lyrics) {
   result.innerHTML = '';
   more.innerHTML = '';
 
+  // Create a list of songs
   const ul = document.createElement('ul');
   ul.className = 'songs';
 
+  // Loop through the songs and create list items
   lyrics.data.forEach((song) => {
     const li = document.createElement('li');
 
@@ -77,15 +85,19 @@ function showDataSafe(lyrics) {
     img.alt = `${song.title} album cover`;
     li.appendChild(img);
 
+    //create span for artist and song title
     const span = document.createElement('span');
 
+    //create strong element for artist name
     const strong = document.createElement('strong');
     strong.textContent = song.artist.name;
 
+    //append strong and song title to list item
     span.appendChild(strong);
     span.appendChild(document.createTextNode(` - ${song.title}`));
     li.appendChild(span);
 
+    //create button for getting lyrics
     const button = document.createElement('button');
     button.className = 'btn';
     button.textContent = 'Get Lyrics';
@@ -94,12 +106,15 @@ function showDataSafe(lyrics) {
     //play songs
     button.dataset.preview = song.preview;
 
+    //add button and song to list
     li.appendChild(button);
     ul.appendChild(li);
   });
 
+  //display the list of songs in the result container
   result.appendChild(ul);
 
+  // Create Prev and Next buttons if available
   if (lyrics.prev || lyrics.next) {
     if (lyrics.prev) {
       const prevButton = document.createElement('button');
@@ -124,6 +139,7 @@ function showDataSafe(lyrics) {
 result.addEventListener('click', (e) => {
   const clickedEl = e.target;
 
+  // Check if the clicked element is a button
   if (clickedEl.tagName === 'BUTTON') {
     const artist = clickedEl.getAttribute('data-artist');
     const songTitle = clickedEl.getAttribute('data-songtitle');
@@ -134,16 +150,18 @@ result.addEventListener('click', (e) => {
         player.src = preview;
         player.play();
 
-    // getLyricsUnsafe(artist, songTitle);
+    
     getLyricsSafe(artist, songTitle);
   }
 });
 
 // Get lyrics for song
 async function getLyricsUnsafe(artist, songTitle) {
+    // Fetch lyrics from the API
   const res = await fetch(`${apiURL}/v1/${artist}/${songTitle}`);
   const data = await res.json();
 
+  //check if lyrics could be found
   if (data.error) {
     result.innerHTML = data.error;
   } else {
@@ -158,10 +176,12 @@ async function getLyricsUnsafe(artist, songTitle) {
   more.innerHTML = '';
 }
 
+// Get lyrics for song (Safe version)
 async function getLyricsSafe(artist, songTitle) {
   const res = await fetch(`${apiURL}/v1/${artist}/${songTitle}`);
   const data = await res.json();
 
+  
   result.innerHTML = '';
   more.innerHTML = '';
 
@@ -172,7 +192,7 @@ async function getLyricsSafe(artist, songTitle) {
     return;
   }
 
-  // Create heading
+  // Create heading to results
   const heading = document.createElement('h2');
   const strong = document.createElement('strong');
   strong.textContent = artist;
@@ -190,5 +210,6 @@ async function getLyricsSafe(artist, songTitle) {
     }
   });
 
+  //Display lyrics
   result.append(span);
 }
